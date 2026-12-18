@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trabajo | Pedro Antonio Pérez-Ferrer</title>
+<meta name="description" content="Siete proyectos de análisis genómico, diagnóstico de pipelines, espectrometría de masas, purificación de proteínas, muestreo de campo y cribado microbiano, cada uno con problema, método y resultado.">
+<link rel="canonical" href="https://sepietta.github.io/industry/es/trabajo.html">
+<link rel="alternate" hreflang="en" href="https://sepietta.github.io/industry/work.html">
+<link rel="alternate" hreflang="es" href="https://sepietta.github.io/industry/es/trabajo.html">
+<link rel="alternate" hreflang="x-default" href="https://sepietta.github.io/industry/work.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trabajo | Pedro Antonio Pérez-Ferrer">
+<meta property="og:description" content="Siete proyectos de análisis genómico, diagnóstico de pipelines, espectrometría de masas, purificación de proteínas, muestreo de campo y cribado microbiano, cada uno con problema, método y resultado.">
+<meta property="og:url" content="https://sepietta.github.io/industry/es/trabajo.html">
+<meta property="og:image" content="https://sepietta.github.io/industry/assets/img/share.jpg">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-head"><div class="wrap">
+<a class="site-name" href="index.html">Pedro Antonio Pérez-Ferrer</a>
+<nav class="site-nav" aria-label="Principal"><a href="trabajo.html" aria-current="page">Trabajo</a><a href="cv.html">CV</a><a href="publicaciones.html">Publicaciones</a><a class="lang" href="../work.html" lang="en" hreflang="en">English</a></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<h1>Trabajo</h1>
+<p class="lead">Siete proyectos, cada uno con el problema, lo que hice y el resultado.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2>Computacional</h2><div class="body"><article class="case" id="jgi">
+<h3>Fallo de un pipeline en el DOE Joint Genome Institute</h3>
+<p class="meta">Fungal and Algal Program, Lawrence Berkeley National Laboratory. De mayo a agosto de 2024.</p>
+<div class="cols">
+<div><h4>Problema</h4><p>Unos 600 genomas mitocondriales de hongos habían fallado en el pipeline de anotación.</p></div>
+<div><h4>Qué hice</h4><p>Encontré una causa sistemática. Los genomas son circulares y la predicción génica se rompía en el punto donde se cortaba cada círculo en el archivo FASTA. Escribí workflows en Python y Bash en NERSC para procesar los genomas.</p></div>
+<div><h4>Resultado</h4><p>Anotación recuperada en el 47 % de los genomas, en unas prácticas de cuatro meses y con organismos ajenos a mi campo.</p></div>
+</div>
+<p class="tools"><span>Herramientas</span> Python, Bash, GFF, NERSC</p>
+</article><article class="case" id="workflow">
+<h3>Workflow genómico para describir dos especies nuevas</h3>
+<p class="meta">University of California, Merced. De 2021 a 2026.</p>
+<div class="cols">
+<div><h4>Problema</h4><p>La descripción de dos especies bacterianas nuevas necesitaba genomas completos y un análisis que se ejecutara de principio a fin y se pudiera repetir.</p></div>
+<div><h4>Qué hice</h4><p>Secuencié catorce cepas, ensamblé los genomas con Flye y los anoté con Bakta. Escribí el workflow completo de Nextflow, de las lecturas crudas a la anotación y la ubicación filogenómica, y lo ejecuté en HPC con SLURM.</p></div>
+<div><h4>Resultado</h4><p>Catorce genomas, seis de calidad de referencia con lecturas PacBio HiFi y ocho ensamblajes híbridos de Oxford Nanopore e Illumina. Dos especies nuevas de <em>Aliivibrio</em> descritas en un manuscrito en revisión.</p></div>
+</div>
+<p class="tools"><span>Herramientas</span> Nextflow, Flye, Bakta, anvi&rsquo;o, KEGG, KOfam, antiSMASH, SLURM</p>
+</article><article class="case" id="hmm">
+<h3>Control de la anotación con perfiles HMM</h3>
+<p class="meta">University of California, Merced.</p>
+<div class="cols">
+<div><h4>Problema</h4><p>Necesitaba límites génicos que no dependieran del anotador automático.</p></div>
+<div><h4>Qué hice</h4><p>Escaneé los seis marcos de lectura con perfiles HMM, con HMMER frente a Pfam y los umbrales de gathering curados.</p></div>
+<div><h4>Resultado</h4><p>Bakta y Prokka fallaban ambos el inicio de un gen de sintasa de quorum sensing por 264 pb.</p></div>
+</div>
+<p class="tools"><span>Herramientas</span> HMMER 3.4, Pfam 38.2, Bakta, Prokka</p>
+</article></div></div></section>
+<section class="band"><div class="wrap"><h2>Laboratorio y campo</h2><div class="body"><article class="case" id="ms">
+<h3>Cuantificación de señales por HPLC-MS/MS</h3>
+<p class="meta">University of California, Merced.</p>
+<div class="cols">
+<div><h4>Problema</h4><p>Comparar las señales químicas de bacterias muy cercanas exigía cantidades medidas a lo largo del tiempo en muchas cepas.</p></div>
+<div><h4>Qué hice</h4><p>Cuantifiqué acil-homoserina lactonas en 36 cepas en cursos temporales de 24 horas por HPLC-MS/MS dirigida con curvas de calibración externas, y analicé y representé los cursos temporales en R.</p></div>
+<div><h4>Resultado</h4><p>Producción de señal medida en 36 cepas a lo largo de 24 horas, usada junto con ensayos de colonización del hospedador y de bioluminiscencia para relacionar genotipo y fenotipo.</p></div>
+</div>
+<p class="tools"><span>Herramientas</span> HPLC-MS/MS, MZmine, R</p>
+</article><article class="case" id="protein">
+<h3>Purificación de reguladores difíciles de expresar</h3>
+<p class="meta">University of California, Merced.</p>
+<div class="cols">
+<div><h4>Problema</h4><p>Los reguladores transcripcionales de la familia LuxR son difíciles de expresar, y yo no tenía formación previa en bioquímica de proteínas.</p></div>
+<div><h4>Qué hice</h4><p>Puse a punto sistemas de expresión y purificación, con replegamiento a partir de cuerpos de inclusión y purificación en varios pasos por ÄKTA FPLC.</p></div>
+<div><h4>Resultado</h4><p>Unión a ADN de los reguladores purificados medida por EMSA e interferometría de biocapa.</p></div>
+</div>
+<p class="tools"><span>Herramientas</span> ÄKTA FPLC, EMSA, BLI</p>
+</article><article class="case" id="field">
+<h3>Muestreo de campo en España y Portugal</h3>
+<p class="meta">Universidade de Vigo y estación marina ECIMAT, entre otros lugares.</p>
+<div class="cols">
+<div><h4>Problema</h4><p>El proyecto necesitaba animales hospedadores vivos de varias poblaciones, y había que recogerlos buceando.</p></div>
+<div><h4>Qué hice</h4><p>Diseñé y llevé a cabo el muestreo, gestioné los permisos de recogida y los acuerdos con los centros españoles, y disequé los animales y cultivé sus bacterias en el propio lugar. Soy buceador CMAS dos estrellas.</p></div>
+<div><h4>Resultado</h4><p>Ejemplares de múltiples poblaciones para análisis de genética de poblaciones y genómica comparada. Figuro como recolector en el genoma de referencia de <em>Sepiola atlantica</em> (GCA_963556195.1), secuenciado por el Wellcome Sanger Institute.</p></div>
+</div>
+<figure class=""><img src="../assets/img/bench.jpg" width="1600" height="1323" alt="Una mesa de laboratorio frente al mar, con recipientes de agua de mar, matraces y pilas de placas de Petri" loading="lazy" decoding="async"><figcaption>La mesa de trabajo durante el muestreo de 2021 en Galicia.</figcaption></figure>
+</article><article class="case" id="screen">
+<h3>Cribado de bacterias con actividad quorum quenching</h3>
+<p class="meta">Universidad de Granada. De 2018 a 2019.</p>
+<div class="cols">
+<div><h4>Problema</h4><p>Interferir en la señalización bacteriana es una estrategia para reducir la virulencia de los patógenos.</p></div>
+<div><h4>Qué hice</h4><p>Busqué bacterias con actividad quorum quenching en microbiomas de invertebrados marinos mediante ensayos con biosensores.</p></div>
+<div><h4>Resultado</h4><p>Aislados que reducían la producción de factores de virulencia en <em>Pseudomonas aeruginosa</em> PAO1 y <em>Vibrio coralliilyticus</em> y la mortalidad en ensayos de infección con <em>Artemia salina</em>. Publicado en <em>Microorganisms</em> en 2022.</p></div>
+</div>
+<p class="tools"><span>Herramientas</span> Ensayos con biosensores, microbiología BSL-2</p>
+</article></div></div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+<div><div class="who">Pedro Antonio Pérez-Ferrer, Ph.D.</div><a class="mail" href="mailto:pperez4070@gmail.com">pperez4070@gmail.com</a></div>
+<ul><li><a href="https://github.com/Sepietta">GitHub</a></li><li><a href="https://scholar.google.com/citations?user=sy2dCVAAAAAJ">Google Scholar</a></li><li><a href="https://www.linkedin.com/in/pedroantonioperezferrer/">LinkedIn</a></li></ul>
+<p class="fine">© 2026 Pedro Antonio Pérez-Ferrer. Las figuras de artículos publicados llevan su referencia en el pie.</p>
+</div></footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

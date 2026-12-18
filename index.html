@@ -1,495 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pedro Antonio Pérez-Ferrer | Computational & Experimental Biologist</title>
-<meta name="description" content="Computational and experimental biologist working on host-microbe symbiosis, quorum sensing, and AI tools for biology.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#0A171B;
-    --ink-2:#0E2027;
-    --ink-3:#142C34;
-    --line:#1D3A42;
-    --glow:#5FE6C4;
-    --glow-deep:#29B8A6;
-    --amber:#F0C98A;
-    --bone:#EAF1ED;
-    --muted:#8AA5A0;
-    --maxw:1000px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--ink);
-    color:var(--bone);
-    font-family:'Inter',system-ui,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-
-  /* ---------- LANGUAGE SWITCH ---------- */
-  .langswitch{position:fixed;top:22px;right:24px;z-index:60;display:flex;gap:2px;
-    font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;
-    background:rgba(14,32,39,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  .langswitch button{background:none;border:none;color:var(--muted);cursor:pointer;
-    padding:7px 12px;font:inherit;transition:color .2s,background .2s}
-  .langswitch button:hover{color:var(--bone)}
-  .langswitch button.active{color:var(--ink);background:var(--glow)}
-
-  /* ---------- eyebrow / mono utility ---------- */
-  .mono{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--glow-deep)}
-
-  /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
-  #quorum{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-  .hero-inner{position:relative;z-index:2;width:100%}
-  .hero .wrap{padding-top:80px;padding-bottom:80px}
-  .hero-grid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
-  .name{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(1.35rem,2.6vw,1.9rem);letter-spacing:-.01em;color:var(--bone);margin-bottom:18px}
-  .tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:24px}
-  .tag .dot{width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 12px var(--glow)}
-
-  /* portrait with bioluminescent halo */
-  .portrait{position:relative;width:230px;height:230px;flex-shrink:0}
-  .portrait::before{content:"";position:absolute;inset:-14px;border-radius:50%;
-    background:radial-gradient(circle at 40% 40%,rgba(95,230,196,.35),rgba(95,230,196,0) 70%);
-    filter:blur(6px);animation:halo 5s ease-in-out infinite}
-  .portrait img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover;
-    border:1px solid var(--glow-deep);filter:saturate(.92) contrast(1.02);
-    box-shadow:0 0 0 1px rgba(95,230,196,.15),0 14px 50px rgba(0,0,0,.5)}
-  @keyframes halo{0%,100%{opacity:.55}50%{opacity:1}}
-
-  h1{
-    font-family:'Fraunces',serif;
-    font-weight:400;
-    font-size:clamp(2.3rem,6vw,4.6rem);
-    line-height:1.04;
-    letter-spacing:-.015em;
-    margin-bottom:26px;
-    max-width:16ch;
-  }
-  h1 em{font-style:italic;color:var(--glow)}
-  .lede{font-size:clamp(1.05rem,1.9vw,1.3rem);color:var(--muted);max-width:52ch;margin-bottom:40px}
-  .lede strong{color:var(--bone);font-weight:500}
-  .links{display:flex;flex-wrap:wrap;gap:14px}
-  .btn{
-    font-family:'JetBrains Mono',monospace;font-size:.82rem;letter-spacing:.02em;
-    padding:11px 18px;border:1px solid var(--line);border-radius:2px;
-    display:inline-flex;align-items:center;gap:9px;
-    transition:border-color .25s,color .25s,background .25s;
-  }
-  .btn:hover,.btn:focus-visible{border-color:var(--glow);color:var(--glow);background:rgba(95,230,196,.05)}
-  .btn.primary{border-color:var(--glow-deep);color:var(--glow)}
-  .btn .arw{opacity:.5;transition:transform .25s,opacity .25s}
-  .btn:hover .arw{transform:translateX(3px);opacity:1}
-  .scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;opacity:.7}
-
-  /* ---------- EPIGRAPH ---------- */
-  .epigraph{border-left:2px solid var(--glow-deep);padding:6px 0 6px 26px;margin-bottom:44px;max-width:60ch}
-  .epigraph blockquote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.4;color:var(--bone)}
-  .epigraph cite{display:block;margin-top:14px;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--glow-deep)}
-
-  /* ---------- ABOUT / LANDSCAPES ---------- */
-  .about-text{max-width:60ch;color:var(--muted);font-size:1.05rem;margin-bottom:44px}
-  .about-text strong{color:var(--bone);font-weight:500}
-  .lands{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .land{position:relative;border-radius:3px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3}
-  .land img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) brightness(.82);transition:filter .5s,transform .8s}
-  .land:hover img{filter:saturate(1) brightness(1);transform:scale(1.04)}
-  .land::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,23,27,.78),rgba(10,23,27,.05) 55%);pointer-events:none}
-  .land .cap{position:absolute;left:14px;bottom:12px;z-index:2}
-  .land .cap .crop{font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--bone);display:block;line-height:1.2}
-  .land .cap .place{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--glow)}
-  @media(max-width:720px){
-    .lands{grid-template-columns:1fr;gap:12px}
-  }
-
-  /* ---------- FEATURED BUILD (TrialScope) ---------- */
-  .item.featured{grid-template-columns:1fr;background:linear-gradient(135deg,rgba(95,230,196,.07),rgba(41,184,166,.02));padding:34px 30px}
-  .item.featured .flabel{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--glow);margin-bottom:12px}
-  .item.featured .t.big{font-family:'Fraunces',serif;font-size:clamp(2rem,4.4vw,3rem);line-height:1.05;color:var(--bone);margin-bottom:12px;display:inline-block}
-  .item.featured .t.big:hover{color:var(--glow)}
-  .item.featured .d{font-size:1.05rem;max-width:64ch;margin-bottom:20px}
-  .item.featured .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-  .item.featured .go{font-family:'JetBrains Mono',monospace;font-size:.85rem;padding:12px 22px;border-radius:2px;display:inline-flex;align-items:center;gap:9px;transition:all .25s}
-  .item.featured .go.demo{background:var(--glow);color:var(--ink);font-weight:500}
-  .item.featured .go.demo:hover{background:#7df0d6;transform:translateY(-1px)}
-  .item.featured .go.code{border:1px solid var(--line);color:var(--muted)}
-  .item.featured .go.code:hover{border-color:var(--glow);color:var(--glow)}
-
-  /* ---------- SECTION SHELL ---------- */
-  section.block{padding:96px 0;border-top:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:46px}
-  .sec-head .num{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--glow-deep)}
-  .sec-head h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(1.6rem,3.4vw,2.3rem);letter-spacing:-.01em}
-
-  /* ---------- TWO HALVES ---------- */
-  .halves{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  .half{background:var(--ink-2);padding:34px 30px}
-  .half:hover{background:var(--ink-3)}
-  .half h3{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--glow);margin-bottom:18px}
-  .half p{color:var(--muted);font-size:.98rem}
-  .half p strong{color:var(--bone);font-weight:500}
-  .bridge-note{margin-top:26px;text-align:center;font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;color:var(--bone)}
-  .bridge-note span{color:var(--glow)}
-
-  /* ---------- WORK ---------- */
-  .work{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  .item{background:var(--ink-2);padding:26px 30px;display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:start;transition:background .2s}
-  .item:hover{background:var(--ink-3)}
-  .item .t{font-family:'Fraunces',serif;font-size:1.28rem;margin-bottom:5px}
-  .item .d{color:var(--muted);font-size:.95rem;max-width:60ch}
-  .item .meta{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--glow-deep);text-align:right;white-space:nowrap;padding-top:6px}
-  .item a.t:hover{color:var(--glow)}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chip{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:3px 8px}
-
-  /* ---------- SELECTED FACTS ---------- */
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden}
-  .fact{background:var(--ink-2);padding:30px 26px}
-  .fact .n{font-family:'Fraunces',serif;font-size:2.4rem;line-height:1;color:var(--glow);margin-bottom:10px}
-  .fact .l{color:var(--muted);font-size:.9rem}
-
-  /* ---------- FOOTER ---------- */
-  footer{border-top:1px solid var(--line);padding:70px 0 60px}
-  .foot-grid{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:30px}
-  .foot-links{display:flex;flex-wrap:wrap;gap:22px}
-  .foot-links a{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--muted);border-bottom:1px solid transparent;padding-bottom:2px;transition:color .2s,border-color .2s}
-  .foot-links a:hover,.foot-links a:focus-visible{color:var(--glow);border-color:var(--glow)}
-  .sig{font-family:'Fraunces',serif;font-style:italic;color:var(--muted);font-size:.95rem}
-  .loc{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--glow-deep);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
-
-  /* email copy button + toast */
-  .btn.copy{cursor:pointer;background:none;font:inherit;font-family:'JetBrains Mono',monospace;font-size:.82rem}
-  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
-    background:var(--ink-3);color:var(--glow);border:1px solid var(--glow-deep);
-    font-family:'JetBrains Mono',monospace;font-size:.78rem;padding:11px 18px;border-radius:3px;
-    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:50}
-  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:2px}
-
-  @media(max-width:820px){
-    .hero-grid{grid-template-columns:1fr;gap:36px}
-    .portrait{width:170px;height:170px;order:-1}
-  }
-  @media(max-width:720px){
-    .halves,.facts{grid-template-columns:1fr}
-    .item{grid-template-columns:1fr}
-    .item .meta{text-align:left}
-    section.block{padding:72px 0}
-  }
-  @media(prefers-reduced-motion:reduce){
-    *{animation:none!important;transition:none!important}
-    html{scroll-behavior:auto}
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Antonio Pérez-Ferrer, Ph.D. | Squid and bacteria symbiosis, genomics, quorum sensing</title>
+<meta name="description" content="Microbiologist. I study how closely related bioluminescent bacteria colonize the same organ of Sepiola squids, with field collection, genomics, analytical chemistry, and protein biochemistry.">
+<link rel="canonical" href="https://sepietta.github.io/">
+<link rel="alternate" hreflang="en" href="https://sepietta.github.io/">
+<link rel="alternate" hreflang="es" href="https://sepietta.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://sepietta.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pedro Antonio Pérez-Ferrer, Ph.D. | Squid and bacteria symbiosis, genomics, quorum sensing">
+<meta property="og:description" content="Microbiologist. I study how closely related bioluminescent bacteria colonize the same organ of Sepiola squids, with field collection, genomics, analytical chemistry, and protein biochemistry.">
+<meta property="og:url" content="https://sepietta.github.io/">
+<meta property="og:image" content="https://sepietta.github.io/assets/img/share.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-<div class="langswitch" role="group" aria-label="Language">
-  <button data-lang="en" class="active">EN</button>
-  <button data-lang="es">ES</button>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="site-name" href="index.html">Pedro Antonio Pérez-Ferrer</a>
+<nav class="site-nav" aria-label="Main"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="cv.html">CV</a><a class="lang" href="es/index.html" lang="es" hreflang="es">Español</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+<div>
+<h1>I study how closely related bacteria share one organ of a squid.</h1>
+<p class="lede">The light organ of <em>Sepiola</em> bobtail squids is colonized by several species of bioluminescent <em>Aliivibrio</em> at the same time. I collect the animals by diving, sequence the genomes of their bacteria, and measure the chemical signals those bacteria use to coordinate with each other.</p>
+<p class="status">I defended my Ph.D. in Quantitative and Systems Biology at the University of California, Merced, on December 4, 2026. I am looking for postdoctoral and scientist positions in the San Francisco Bay Area.</p>
+<div class="actions"><a class="btn" href="mailto:pperez4070@gmail.com">Email me</a><a href="cv.html">CV</a><a href="https://github.com/Sepietta">GitHub</a><a href="https://scholar.google.com/citations?user=sy2dCVAAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/pedroantonioperezferrer/">LinkedIn</a></div>
 </div>
+<figure class="porthole">
+<div class="lens"><video autoplay muted loop playsinline preload="metadata" poster="assets/img/sepiola-poster.jpg" width="480" height="480" aria-label="A bobtail squid swimming in a collection container, seen from above"><source src="assets/video/sepiola.mp4" type="video/mp4"></video></div>
+<figcaption>A bobtail squid after a collection dive. Ría de Vigo, June 2021.</figcaption>
+</figure>
+</div></section>
+<section class="band"><div class="wrap"><h2>Research</h2><div class="body"><div class="split">
+<div>
+<ul class="lines">
+<li><h3>Field collection and population genetics</h3>
+<p>I collected the squids by diving in the Ría de Vigo and in the Mediterranean. My population-genetic study of the squid and its symbionts in the Galician Rías was published in <em>Molecular Ecology</em> in 2025.</p></li>
+<li><h3>Fourteen genomes and two new species</h3>
+<p>I sequenced, assembled, and annotated fourteen bacterial genomes and wrote the Nextflow workflow behind the description of <em>Aliivibrio valkyriae</em> sp. nov. and <em>Aliivibrio boletzkyi</em> sp. nov. The manuscript is in review.</p></li>
+<li><h3>Quorum-sensing chemistry</h3>
+<p>I quantified acyl-homoserine lactones in 36 strains over 24 hours by HPLC-MS/MS to compare the signals produced by species that share one organ.</p></li>
+</ul>
+<p class="more"><a href="research.html">Read more about the research</a></p>
+</div>
+<figure class="round"><img src="assets/img/plate-round.jpg" width="900" height="900" alt="A Petri dish with bacterial colonies held up against a window, with the sea behind it" loading="lazy" decoding="async"><figcaption>A <em>Vibrio</em> dilution plate with the sea behind the laboratory window. July 2021.</figcaption></figure>
+</div></div></div></section>
+<section class="band"><div class="wrap"><h2>Publications</h2><div class="body"><ul class="refs"><li><span class="yr" style="font-size:.9rem">In review</span><p><span class="me">Pérez-Ferrer PA</span>, Chillón-Pino D, Visitación J, Nishiguchi MK. <span class="title"><em>Aliivibrio valkyriae</em> sp. nov. and <em>Aliivibrio boletzkyi</em> sp. nov., two new symbiotic species found in the light organ of <em>Sepiola atlantica</em>.</span> <span class="where"><em>International Journal of Systematic and Evolutionary Microbiology</em>.</span></p></li><li><span class="yr">2026</span><p><span class="me">Pérez-Ferrer PA</span>, Nishiguchi MK. <span class="title">You talking to me? Quorum sensing in symbiotic microbes and their response to environmental variation.</span> <span class="where"><em>Microorganisms</em> 14(9):1876.</span> <span class="doi"><a href="https://doi.org/10.3390/microorganisms14091876">doi.org/10.3390/microorganisms14091876</a></span></p></li><li><span class="yr">2025</span><p><span class="me">Pérez-Ferrer PA</span>, Ashraf M, Rodrigues M, Troncoso J, Nishiguchi MK. <span class="title">Genetic variation in the Atlantic bobtail squid–<em>Vibrio</em> symbiosis from the Galician Rías.</span> <span class="where"><em>Molecular Ecology</em> 34(1):e17596.</span> <span class="doi"><a href="https://doi.org/10.1111/mec.17596">doi.org/10.1111/mec.17596</a></span></p></li></ul><p class="more"><a href="publications.html">Complete list of publications</a></p></div></div></section>
+<section class="band"><div class="wrap"><h2>Teaching and outreach</h2><div class="body"><div class="split wide-media">
+<div>
+<p>I was a teaching assistant at UC Merced for five years. For five semesters I ran BIO 120L, the upper-division General Microbiology laboratory, as a research group in which each student isolated a soil bacterium and identified it by sequencing its 16S rRNA gene.</p>
+<p>I have supervised seven undergraduates in independent projects and mentored five student teams in the NIH U-RISE program. In 2024 I presented my poster at the Inclusive Excellence Symposium in Spanish to families from the Central Valley.</p>
+<p class="more"><a href="teaching.html">More about teaching and outreach</a></p>
+</div>
+<figure class="photo"><img src="assets/img/dissection.jpg" width="1080" height="810" alt="Pedro and a colleague guide children through a squid dissection at an outreach table" loading="lazy" decoding="async"><figcaption>Squid dissection at Science Day, CSU Stanislaus. March 2023.</figcaption></figure>
+</div></div></div></section>
+<section class="band" id="about"><div class="wrap"><h2>Where I come from</h2><div class="body"><div class="split media-first">
+<figure class="photo"><img src="assets/img/portrait.jpg" width="900" height="1125" alt="Pedro Antonio Pérez-Ferrer in a laboratory at UC Merced" loading="lazy" decoding="async"><figcaption>In the laboratory at UC Merced.</figcaption></figure>
+<div><p>I grew up in rural Andalusia, in southern Spain, in a family that worked the olive harvest. All of my education, from preschool through the Ph.D., was in public schools and public universities.</p><p>I studied biology at the Universidad de Málaga and microbiology at the Universidad de Granada. In 2019 I joined a Sorbonne Université and CNRS laboratory in Banyuls-sur-Mer, on the French Mediterranean coast. There I met Michele Nishiguchi, who offered me a place in her laboratory, and in 2021 I started my Ph.D. at UC Merced, in California&rsquo;s Central Valley.</p></div>
+</div>
+<div class="trio"><figure class=""><img src="assets/img/land-olives.jpg" width="900" height="675" alt="Olive groves in Andalusia" loading="lazy" decoding="async"><figcaption>Olive groves. Andalusia, Spain.</figcaption></figure><figure class=""><img src="assets/img/land-vines.jpg" width="900" height="675" alt="Vineyards above the Mediterranean on the Côte Vermeille" loading="lazy" decoding="async"><figcaption>Vineyards. Côte Vermeille, France.</figcaption></figure><figure class=""><img src="assets/img/land-almonds.jpg" width="900" height="675" alt="Almond orchards in bloom in the Central Valley" loading="lazy" decoding="async"><figcaption>Almond orchards. Central Valley, California.</figcaption></figure></div></div></div></section>
 
-<!-- ============ HERO ============ -->
-<header class="hero">
-  <canvas id="quorum" aria-hidden="true"></canvas>
-  <div class="hero-inner">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <div class="name">Pedro Antonio Pérez-Ferrer</div>
-          <div class="tag">
-            <span class="dot"></span>
-            <span class="mono" data-en="Computational &amp; Experimental Biologist" data-es="Biólogo computacional y experimental">Computational &amp; Experimental Biologist</span>
-          </div>
-          <h1 data-en="I run the <em>experiment</em> and read the <em>model</em>." data-es="Hago el <em>experimento</em> y leo el <em>modelo</em>.">I run the <em>experiment</em> and read the <em>model</em>.</h1>
-          <p class="lede" data-en="I work at the seam between the bench and the machine: <strong>host-microbe symbiosis</strong>, <strong>quorum sensing</strong>, and the AI tools that make biological data answerable. PhD in Quantitative &amp; Systems Biology, 2026." data-es="Trabajo en la frontera entre el laboratorio y la máquina: <strong>simbiosis hospedador-microbio</strong>, <strong>quorum sensing</strong> y las herramientas de IA que hacen que los datos biológicos tengan respuesta. Doctorado en Biología Cuantitativa y de Sistemas, 2026.">I work at the seam between the bench and the machine: <strong>host-microbe symbiosis</strong>, <strong>quorum sensing</strong>, and the AI tools that make biological data answerable. PhD in Quantitative &amp; Systems Biology, 2026.</p>
-          <nav class="links">
-            <button class="btn primary copy" id="copyEmail" data-email="pperez40@ucmerced.edu" data-en="Copy email" data-es="Copiar correo">Copy email <span class="arw">⧉</span></button>
-            <a class="btn" href="https://github.com/Sepietta" target="_blank" rel="noopener">GitHub <span class="arw">↗</span></a>
-            <a class="btn" href="https://www.linkedin.com/in/pedroantonioperezferrer/" target="_blank" rel="noopener">LinkedIn <span class="arw">↗</span></a>
-            <a class="btn" href="PedroPerez_CV_2026.pdf" download data-en="Download CV" data-es="Descargar CV">Download CV <span class="arw">↓</span></a>
-          </nav>
-        </div>
-        <div class="portrait">
-          <img src="pedro.jpg" alt="Pedro Antonio Pérez-Ferrer">
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="scrollcue" data-en="scroll ↓" data-es="baja ↓">scroll ↓</div>
-</header>
-<div id="toast" data-en="Email copied to clipboard" data-es="Correo copiado al portapapeles">Email copied to clipboard</div>
-
-<!-- ============ TWO HALVES ============ -->
-<section class="block" id="approach">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">01</span><h2 data-en="Two halves of one loop" data-es="Dos mitades de un mismo bucle">Two halves of one loop</h2></div>
-    <div class="halves">
-      <div class="half">
-        <h3 data-en="At the bench" data-es="En el laboratorio">At the bench</h3>
-        <p data-en="Recombinant expression and FPLC purification of difficult regulatory proteins, functional and phenotypic screening, and <strong>BSL-2 microbiology</strong>. I know what actually happens when an experiment meets reality." data-es="Expresión recombinante y purificación por FPLC de proteínas reguladoras difíciles, cribado funcional y fenotípico, y <strong>microbiología de nivel BSL-2</strong>. Acostumbrado a lidiar con la realidad biológica, donde nada es lo que parece.">Recombinant expression and FPLC purification of difficult regulatory proteins, functional and phenotypic screening, and <strong>BSL-2 microbiology</strong>. I know what actually happens when an experiment meets reality.</p>
-      </div>
-      <div class="half">
-        <h3 data-en="In silico" data-es="In silico">In silico</h3>
-        <p data-en="Long-read genome assembly and annotation, comparative genomics on <strong>HPC</strong>, Python pipelines, and building AI tools, from fine-tuned language models to automated analysis." data-es="Ensamblaje y anotación de genomas, genómica comparada en <strong>HPC</strong>, pipelines en Python y construcción de herramientas de IA, desde modelos de lenguaje afinados hasta análisis automatizado.">Long-read genome assembly and annotation, comparative genomics on <strong>HPC</strong>, Python pipelines, and building AI tools, from fine-tuned language models to automated analysis.</p>
-      </div>
-    </div>
-    <p class="bridge-note" data-en="The interesting problems live where the two <span>talk to each other</span>." data-es="Los problemas interesantes viven donde ambas <span>se encuentran</span>.">The interesting problems live where the two <span>talk to each other</span>.</p>
-  </div>
-</section>
-
-<!-- ============ ABOUT / LANDSCAPES ============ -->
-<section class="block" id="about">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">02</span><h2 data-en="Where I come from" data-es="De dónde vengo">Where I come from</h2></div>
-    <p class="about-text" data-en="I grew up picking olives on cold Andalusian mornings, in a family that measured a year by its harvest. Science carried me from those groves to the vineyards of France's Vermeille Coast, and finally to the almond orchards of California's Central Valley. <strong>Three landscapes, three harvests, one throughline</strong>: a stubborn curiosity that has never let me stay in one place for long." data-es="Crecí recogiendo aceitunas en frías mañanas andaluzas, en una familia que medía el año por su cosecha. La ciencia me llevó de aquellos olivares a los viñedos de la Costa Vermeille en Francia, y finalmente a los almendros del Valle Central de California. <strong>Tres paisajes, tres cosechas, un hilo común</strong>: una curiosidad pertinaz que nunca me ha dejado quedarme quieto mucho tiempo.">
-      I grew up picking olives on cold Andalusian mornings, in a family that measured a year by its harvest. Science carried me from those groves to the vineyards of France's Vermeille Coast, and finally to the almond orchards of California's Central Valley. <strong>Three landscapes, three harvests, one throughline</strong>: a stubborn curiosity that has never let me stay in one place for long.
-    </p>
-    <div class="lands">
-      <div class="land">
-        <img src="land_olives.jpg" alt="Olive groves in Andalusia, Spain">
-        <div class="cap"><span class="crop" data-en="Olives" data-es="Aceitunas">Olives</span><span class="place">Andalucía, Spain</span></div>
-      </div>
-      <div class="land">
-        <img src="land_vines.jpg" alt="Vineyards on the Vermeille Coast, France, above the Mediterranean">
-        <div class="cap"><span class="crop" data-en="Vines" data-es="Viñas">Vines</span><span class="place">Vermeille Coast, France</span></div>
-      </div>
-      <div class="land">
-        <img src="land_almonds.jpg" alt="Almond orchards in bloom, Central Valley, California">
-        <div class="cap"><span class="crop" data-en="Almonds" data-es="Almendros">Almonds</span><span class="place">Central Valley, California</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ RESEARCH FACTS ============ -->
-<section class="block" id="research">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">03</span><h2 data-en="Research" data-es="Investigación">Research</h2></div>
-    <div class="epigraph">
-      <blockquote data-en="&quot;A multiple of bacteria are stronger than a few, and thus by union are able to overcome obstacles too great for the few.&quot;" data-es="«Una multitud de bacterias es más fuerte que unas pocas y, por su unión, es capaz de superar obstáculos demasiado grandes para unas pocas.»">"A multiple of bacteria are stronger than a few, and thus by union are able to overcome obstacles too great for the few."</blockquote>
-      <cite>Erwin F. Smith, Bacteria in Relation to Plant Diseases, 1905</cite>
-    </div>
-    <div class="facts">
-      <div class="fact"><div class="n">2</div><div class="l" data-en="new <em>Aliivibrio</em> species discovered, described, and given their first genome assemblies" data-es="nuevas especies de <em>Aliivibrio</em> descubiertas, descritas y con su primer ensamblaje genómico">new <em>Aliivibrio</em> species discovered, described, and given their first genome assemblies</div></div>
-      <div class="fact"><div class="n">7</div><div class="l" data-en="peer-reviewed publications (including manuscripts in review)" data-es="publicaciones revisadas por pares (incluidos manuscritos en revisión)">peer-reviewed publications (including manuscripts in review)</div></div>
-      <div class="fact"><div class="n">3</div><div class="l" data-en="countries where I've done research: Spain, France, and the U.S." data-es="países donde he investigado: España, Francia y EE. UU.">countries where I've done research: Spain, France, and the U.S.</div></div>
-    </div>
-    <p style="color:var(--muted);margin-top:26px;max-width:64ch" data-en="My doctoral work maps the molecular and genomic basis of the symbiosis between <em>Sepiola</em> squids and their bioluminescent <em>Vibrio</em> symbionts, a tractable model for how hosts and microbes communicate, using the same quorum-sensing chemistry that governs disease in pathogens." data-es="Mi trabajo doctoral cartografía la base molecular y genómica de la simbiosis entre las sepiolas (<em>Sepiola</em>) y sus simbiontes bioluminiscentes <em>Vibrio</em>, un modelo abordable de cómo hospedadores y microbios se comunican, mediante la misma química de quorum sensing que gobierna la enfermedad en patógenos.">
-      My doctoral work maps the molecular and genomic basis of the symbiosis between <em>Sepiola</em> squids and their bioluminescent <em>Vibrio</em> symbionts, a tractable model for how hosts and microbes communicate, using the same quorum-sensing chemistry that governs disease in pathogens.
-    </p>
-  </div>
-</section>
-
-<!-- ============ WORK / BUILDS ============ -->
-<section class="block" id="builds">
-  <div class="wrap">
-    <div class="sec-head"><span class="num">04</span><h2 data-en="Things I've built" data-es="Cosas que he construido">Things I've built</h2></div>
-    <div class="work">
-      <div class="item featured">
-        <div>
-          <div class="flabel" data-en="◆ Live project" data-es="◆ Proyecto en vivo">◆ Live project</div>
-          <a class="t big" href="https://clinical-trial-project.vercel.app/" target="_blank" rel="noopener">TrialScope</a>
-          <div class="d" data-en="A web app to search clinical trials worldwide, with eligibility matching and email alerts, built as an installable progressive web app. Live and running, try it." data-es="Una app web para buscar ensayos clínicos en todo el mundo, con comprobación de elegibilidad y alertas por correo, construida como aplicación web progresiva instalable. En vivo y funcionando, pruébala.">A web app to search clinical trials worldwide, with eligibility matching and email alerts, built as an installable progressive web app. Live and running, try it.</div>
-          <div class="tags"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">PWA</span><span class="chip">health</span></div>
-          <div class="actions">
-            <a class="go demo" href="https://clinical-trial-project.vercel.app/" target="_blank" rel="noopener" data-en="Open the app →" data-es="Abrir la app →">Open the app →</a>
-            <a class="go code" href="https://github.com/Sepietta/clinical-trial-project" target="_blank" rel="noopener" data-en="View code ↗" data-es="Ver código ↗">View code ↗</a>
-          </div>
-        </div>
-      </div>
-      <div class="item">
-        <div>
-          <a class="t" href="https://github.com/Sepietta/symbiosis-abstract-llm" target="_blank" rel="noopener">symbiosis-abstract-llm ↗</a>
-          <div class="d" data-en="An end-to-end NLP pipeline that fine-tunes BioBERT to sort symbiosis literature into functional categories (quorum sensing, biofilm, motility, host interaction), with automated PubMed collection, HPC training, and topic modeling." data-es="Un pipeline de PLN de principio a fin que afina BioBERT para clasificar la literatura sobre simbiosis en categorías funcionales (quorum sensing, biofilm, motilidad, interacción con el hospedador), con recolección automática de PubMed, entrenamiento en HPC y modelado de temas.">An end-to-end NLP pipeline that fine-tunes BioBERT to sort symbiosis literature into functional categories (quorum sensing, biofilm, motility, host interaction), with automated PubMed collection, HPC training, and topic modeling.</div>
-          <div class="tags"><span class="chip">BioBERT</span><span class="chip">Python</span><span class="chip">SLURM / HPC</span><span class="chip">NLP</span></div>
-        </div>
-        <div class="meta">AI · biology</div>
-      </div>
-      <div class="item">
-        <div>
-          <a class="t" href="https://github.com/Sepietta/food-safety-ai-pipeline" target="_blank" rel="noopener">food-safety-ai-pipeline ↗</a>
-          <div class="d" data-en="AI-assisted automation of microbiological reporting for food-safety labs: FSMA validation, FDA recall intelligence, and audit-ready PDF generation." data-es="Automatización asistida por IA de informes microbiológicos para laboratorios de seguridad alimentaria: validación FSMA, inteligencia de retiradas de la FDA y generación de PDF listos para auditoría.">AI-assisted automation of microbiological reporting for food-safety labs: FSMA validation, FDA recall intelligence, and audit-ready PDF generation.</div>
-          <div class="tags"><span class="chip">Python</span><span class="chip">LLMs</span><span class="chip">automation</span></div>
-        </div>
-        <div class="meta">AI · applied</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="sig">Pedro Antonio Pérez-Ferrer</div>
-        <div class="loc">Merced, California</div>
-      </div>
-      <nav class="foot-links">
-        <a href="#" class="copyLink" data-email="pperez40@ucmerced.edu">email</a>
-        <a href="https://github.com/Sepietta" target="_blank" rel="noopener">github</a>
-        <a href="https://www.linkedin.com/in/pedroantonioperezferrer/" target="_blank" rel="noopener">linkedin</a>
-        <a href="https://scholar.google.com/citations?user=sy2dCVAAAAAJ&hl=es" target="_blank" rel="noopener">scholar</a>
-        <a href="PedroPerez_CV_2026.pdf" download>cv</a>
-      </nav>
-    </div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var c = document.getElementById('quorum');
-  if(!c) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ctx = c.getContext('2d');
-  var W,H,dots,dpr;
-
-  function rand(a,b){return a+Math.random()*(b-a);}
-
-  function resize(){
-    dpr = Math.min(window.devicePixelRatio||1, 2);
-    W = c.clientWidth; H = c.clientHeight;
-    c.width = W*dpr; c.height = H*dpr;
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    build();
-  }
-
-  function build(){
-    var n = Math.max(26, Math.min(70, Math.floor(W*H/16000)));
-    dots = [];
-    for(var i=0;i<n;i++){
-      dots.push({
-        x:rand(0,W), y:rand(0,H),
-        r:rand(1,2.4),
-        vx:rand(-0.12,0.12), vy:rand(-0.12,0.12),
-        base:rand(0.05,0.18),   // faint resting glow
-        phase:rand(0,Math.PI*2)
-      });
-    }
-  }
-
-  var t=0, waveT=-3;
-  function frame(){
-    t+=0.006;
-    // a "quorum wave" sweeps periodically: cells sense threshold and light up together
-    waveT+=0.004;
-    if(waveT>1.6) waveT=-2.2;   // pause between waves
-    var wave = waveT>=0 && waveT<=1 ? Math.sin(waveT*Math.PI) : 0; // 0..1..0
-
-    ctx.clearRect(0,0,W,H);
-
-    // soft ambient vignette of light near center-left (the "light organ")
-    var g = ctx.createRadialGradient(W*0.32,H*0.45,0,W*0.32,H*0.45,Math.max(W,H)*0.7);
-    g.addColorStop(0,'rgba(41,184,166,'+(0.05+wave*0.05)+')');
-    g.addColorStop(1,'rgba(41,184,166,0)');
-    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-
-    for(var i=0;i<dots.length;i++){
-      var d=dots[i];
-      d.x+=d.vx; d.y+=d.vy;
-      if(d.x<0)d.x=W; if(d.x>W)d.x=0; if(d.y<0)d.y=H; if(d.y>H)d.y=0;
-      var flick = 0.5+0.5*Math.sin(t*2+d.phase);
-      var glow = d.base + wave*0.75*flick;      // synchronize brightness during the wave
-      glow = Math.min(glow,0.95);
-      var rad = d.r*(1+wave*1.4);
-
-      ctx.beginPath();
-      ctx.arc(d.x,d.y,rad,0,Math.PI*2);
-      ctx.fillStyle='rgba(95,230,196,'+glow+')';
-      ctx.shadowColor='rgba(95,230,196,'+glow+')';
-      ctx.shadowBlur=8+wave*14;
-      ctx.fill();
-    }
-    ctx.shadowBlur=0;
-    requestAnimationFrame(frame);
-  }
-
-  function staticField(){
-    ctx.clearRect(0,0,W,H);
-    var g = ctx.createRadialGradient(W*0.32,H*0.45,0,W*0.32,H*0.45,Math.max(W,H)*0.7);
-    g.addColorStop(0,'rgba(41,184,166,0.07)');
-    g.addColorStop(1,'rgba(41,184,166,0)');
-    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-    for(var i=0;i<dots.length;i++){
-      var d=dots[i];
-      ctx.beginPath();
-      ctx.arc(d.x,d.y,d.r,0,Math.PI*2);
-      ctx.fillStyle='rgba(95,230,196,'+(d.base+0.15)+')';
-      ctx.shadowColor='rgba(95,230,196,0.4)';
-      ctx.shadowBlur=8;
-      ctx.fill();
-    }
-    ctx.shadowBlur=0;
-  }
-
-  window.addEventListener('resize',resize);
-  resize();
-  if(reduce){ staticField(); } else { requestAnimationFrame(frame); }
-})();
-
-// ---- copy email to clipboard ----
-(function(){
-  var toast = document.getElementById('toast');
-  function showToast(){
-    if(!toast) return;
-    toast.classList.add('show');
-    setTimeout(function(){toast.classList.remove('show');},1800);
-  }
-  function copy(email){
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(email).then(showToast).catch(function(){fallback(email);});
-    } else { fallback(email); }
-  }
-  function fallback(email){
-    var ta=document.createElement('textarea');
-    ta.value=email; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select();
-    try{document.execCommand('copy');showToast();}catch(e){}
-    document.body.removeChild(ta);
-  }
-  var btn=document.getElementById('copyEmail');
-  if(btn){btn.addEventListener('click',function(){copy(btn.dataset.email);});}
-  document.querySelectorAll('.copyLink').forEach(function(a){
-    a.addEventListener('click',function(e){e.preventDefault();copy(a.dataset.email);});
-  });
-})();
-
-// ---- language switch (EN / ES) ----
-(function(){
-  function apply(lang){
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-'+lang+']').forEach(function(el){
-      var val = el.getAttribute('data-'+lang);
-      if(val === null) return;
-      // preserve a trailing icon span (e.g. arrows) if present
-      var icon = el.querySelector('.arw');
-      if(icon){
-        el.innerHTML = val + ' ' + icon.outerHTML;
-      } else {
-        el.innerHTML = val;
-      }
-    });
-    document.querySelectorAll('.langswitch button').forEach(function(b){
-      b.classList.toggle('active', b.dataset.lang === lang);
-    });
-  }
-  document.querySelectorAll('.langswitch button').forEach(function(b){
-    b.addEventListener('click', function(){ apply(b.dataset.lang); });
-  });
-  // default English
-  apply('en');
-})();
-</script>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div><div class="who">Pedro Antonio Pérez-Ferrer, Ph.D.</div><a class="mail" href="mailto:pperez4070@gmail.com">pperez4070@gmail.com</a></div>
+<ul><li><a href="https://github.com/Sepietta">GitHub</a></li><li><a href="https://scholar.google.com/citations?user=sy2dCVAAAAAJ">Google Scholar</a></li><li><a href="https://www.linkedin.com/in/pedroantonioperezferrer/">LinkedIn</a></li></ul>
+<p class="fine">© 2026 Pedro Antonio Pérez-Ferrer. Figures from published articles are credited in their captions.</p>
+</div></footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

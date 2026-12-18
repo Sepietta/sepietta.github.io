@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Pedro Antonio Pérez-Ferrer</title>
+<meta name="description" content="Genomic and molecular basis of how closely related Aliivibrio species colonize the light organ of Sepiola squids. Field collection, fourteen genomes, two new species, quorum-sensing chemistry.">
+<link rel="canonical" href="https://sepietta.github.io/research.html">
+<link rel="alternate" hreflang="en" href="https://sepietta.github.io/research.html">
+<link rel="alternate" hreflang="es" href="https://sepietta.github.io/es/investigacion.html">
+<link rel="alternate" hreflang="x-default" href="https://sepietta.github.io/research.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research | Pedro Antonio Pérez-Ferrer">
+<meta property="og:description" content="Genomic and molecular basis of how closely related Aliivibrio species colonize the light organ of Sepiola squids. Field collection, fourteen genomes, two new species, quorum-sensing chemistry.">
+<meta property="og:url" content="https://sepietta.github.io/research.html">
+<meta property="og:image" content="https://sepietta.github.io/assets/img/share.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap">
+<a class="site-name" href="index.html">Pedro Antonio Pérez-Ferrer</a>
+<nav class="site-nav" aria-label="Main"><a href="research.html" aria-current="page">Research</a><a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="cv.html">CV</a><a class="lang" href="es/investigacion.html" lang="es" hreflang="es">Español</a></nav>
+</div></header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+<h1>Research</h1>
+<p class="lead">In the Hawaiian bobtail squid <em>Euprymna scolopes</em>, the light organ is colonized by a single bacterial species. In <em>Sepiola</em>, several closely related <em>Aliivibrio</em> species colonize it together.</p>
+<p class="lead">My doctoral work addresses the genomic and molecular basis of that shared colonization. I did it in the laboratory of Michele K. Nishiguchi at UC Merced, with Michael Thompson as co-advisor.</p>
+</div></section>
+<section class="band"><div class="wrap"><h2>Collecting the animals</h2><div class="body"><div class="split wide-media">
+<div>
+<p>I collected the squids myself by diving. In Galicia I dove by day at Praia de Areamilla, in the Ría de Vigo, and dug the animals out of the sediment. In the Mediterranean I dove at night, when they are active. I am a CMAS two-star diver.</p>
+<p>I dissected the light organs on site and isolated and cultured the symbionts from the tissue. Specimens I collected were sequenced by the Wellcome Sanger Institute for the Aquatic Symbiosis Genomics project, and I am named as collector on the <em>Sepiola atlantica</em> reference genome (GCA_963556195.1).</p>
+<figure class="photo"><img src="assets/img/bench.jpg" width="1600" height="1323" alt="A laboratory bench facing the sea, with seawater containers, flasks, and stacks of Petri dishes" loading="lazy" decoding="async"><figcaption>The bench during the 2021 sampling in Galicia, with the first plates.</figcaption></figure>
+</div>
+<figure class="photo"><img src="assets/img/diving.jpg" width="1600" height="1186" alt="Pedro in a wetsuit on a boat, checking a regulator hose with another diver" loading="lazy" decoding="async"><figcaption>Checking a regulator before a dive.</figcaption></figure>
+</div></div></div></section>
+<section class="band"><div class="wrap"><h2>Population genetics in the Galician Rías</h2><div class="body">
+<p>With host and symbiont samples from the Galician Rías, on the northwest coast of Spain, I analyzed the genetic structure of <em>Sepiola atlantica</em> and of its <em>Vibrio</em> symbionts with haplotype networks and AMOVA.</p>
+<p>The squid populations showed little genetic variation among rías. The symbiont populations showed genetic structure, which points to the hydrology of the rías as the factor that shapes the distribution of the bacteria.
+<a href="https://doi.org/10.1111/mec.17596">Read the article in <em>Molecular Ecology</em></a>.</p>
+<figure class="paper"><img src="assets/img/fig-rias-map.jpg" width="1772" height="1227" alt="Map of the northwest coast of the Iberian Peninsula with five sampling sites marked: Ferrol, Corcubión, Arousa, Aldán, and Vigo" loading="lazy" decoding="async"><figcaption>Sampling locations in the five Galician Rías. Figure 1 of Pérez-Ferrer et al. (2025), <em>Molecular Ecology</em> 34:e17596, reproduced unmodified under its CC BY-NC-ND license.</figcaption></figure></div></div></section>
+<section class="band"><div class="wrap"><h2>Fourteen genomes and two new species</h2><div class="body"><div class="split">
+<div>
+<p>I sequenced, assembled, and annotated fourteen bacterial genomes. Six are reference-quality assemblies built from PacBio HiFi reads with Flye. The other eight are hybrid assemblies from Oxford Nanopore and Illumina data.</p>
+<p>I wrote the complete Nextflow workflow, from raw reads to annotation and phylogenomic placement, that supports the description of two new species isolated from the light organ of <em>Sepiola atlantica</em>. They are <em>Aliivibrio valkyriae</em> sp. nov., with type strain SAT138<sup>T</sup>, and <em>Aliivibrio boletzkyi</em> sp. nov., with type strain SAT108<sup>T</sup>. The manuscript is in review at the <em>International Journal of Systematic and Evolutionary Microbiology</em>.</p>
+<p>For comparative genomics and pangenomics I use anvi&rsquo;o, with KEGG and KOfam for pathways and antiSMASH for biosynthetic gene clusters. By scanning all six reading frames with HMM profiles (HMMER, Pfam), I found that Bakta and Prokka both missed the start of a quorum-sensing synthase gene by 264 bp.</p>
+</div>
+<figure class="photo"><img src="assets/img/plate.jpg" width="1200" height="1392" alt="A gloved hand holds a Petri dish labeled Vibrio 9 against a window, with the sea behind" loading="lazy" decoding="async"><figcaption>A <em>Vibrio</em> dilution plate. July 2021.</figcaption></figure>
+</div></div></div></section>
+<section class="band"><div class="wrap"><h2>Quorum-sensing signals</h2><div class="body">
+<p>Quorum sensing is the mechanism by which bacteria coordinate gene expression with their population density through signal molecules. In this system the signals are acyl-homoserine lactones (AHLs).</p>
+<p>I quantified AHLs in 36 strains over 24 hours by HPLC-MS/MS. I study the <em>ainS</em>/<em>ainR</em> locus to understand how species that share one organ produce chemically distinct signals.</p>
+<p>A review of how the environment modulates quorum sensing in symbiotic bacteria, written with Michele Nishiguchi, was published in <em>Microorganisms</em> in 2026.
+<a href="https://doi.org/10.3390/microorganisms14091876">Read the review</a>.</p>
+<figure class="paper"><img src="assets/img/fig-qs-lifecycle.jpg" width="1800" height="1212" alt="Diagram of a bacterial cell producing, releasing, and detecting four kinds of quorum-sensing signals, and of the environmental factors that reduce the signal outside the cell" loading="lazy" decoding="async"><figcaption>Life cycle of quorum-sensing signals from production to detection, and the environmental factors that reduce the extracellular signal pool. Figure 1 of Pérez-Ferrer and Nishiguchi (2026), <em>Microorganisms</em> 14:1876, CC BY.</figcaption></figure></div></div></section>
+<section class="band"><div class="wrap"><h2>LuxR regulators</h2><div class="body">
+<p>LuxR-type regulators are the transcription factors that detect AHLs and activate the response. The ones I work with are hard to express. I purify them by refolding from inclusion bodies and ÄKTA FPLC, and characterize them by EMSA and BLI.</p>
+<p>I learned protein biochemistry during the Ph.D., with no previous training in it.</p>
+<figure class="paper"><img src="assets/img/fig-luxr-receptors.jpg" width="1800" height="1259" alt="Diagram of acyl-homoserine lactone signals crossing the bacterial envelope and binding cytosolic receptors such as LuxR, SdiA, TraR, RhlR, LasR, and VqmA, with the response each one activates" loading="lazy" decoding="async"><figcaption>Cytosolic LuxR-type and related quorum-sensing receptors in Gram-negative bacteria, with their signals and the responses they activate. Figure 2 of Pérez-Ferrer and Nishiguchi (2026), <em>Microorganisms</em> 14:1876, CC BY.</figcaption></figure></div></div></section>
+<section class="band"><div class="wrap"><h2>Fungal mitochondrial genomes at the DOE Joint Genome Institute</h2><div class="body">
+<p>In the summer of 2024 I was an intern in the Fungal and Algal Program of the DOE Joint Genome Institute, at Berkeley Lab. The annotation of about 600 fungal mitochondrial genomes had failed.</p>
+<p>I found the cause. The genomes are circular, and gene prediction broke at the point where each circle is cut in the FASTA file. With Python and Bash on NERSC I recovered the annotation of 47% of them.</p></div></div></section>
+<section class="band"><div class="wrap"><h2>Earlier work</h2><div class="body"><ul class="refs">
+<li><span class="yr">2019</span><p><span class="title">Sorbonne Université / CNRS, Banyuls-sur-Mer.</span> New AHLs in the <em>Roseobacter</em> clade, found by LC-MS/MS with MZmine and GNPS molecular networking.
+ <a href="https://doi.org/10.1021/acs.jproteome.1c00849">Rodrigues et al. (2022)</a>.</p></li>
+<li><span class="yr">2018–19</span><p><span class="title">Universidad de Granada.</span> Quorum-quenching bacteria that reduced virulence factors in <em>Pseudomonas aeruginosa</em> PAO1 and <em>Vibrio coralliilyticus</em>.
+ <a href="https://doi.org/10.3390/microorganisms10030631">Reina et al. (2022)</a>.</p></li>
+<li><span class="yr">2016–18</span><p><span class="title">Universidad de Málaga.</span> Description of new <em>Photobacterium</em> species.</p></li>
+</ul></div></div></section>
+<section class="band"><div class="wrap"><h2>Tools</h2><div class="body"><p>Python, R, Bash, Nextflow, Git, conda, and SLURM on HPC systems (the Pinnacles cluster at UC Merced and NERSC).</p></div></div></section>
+
+</main>
+<footer class="site-foot"><div class="wrap">
+<div><div class="who">Pedro Antonio Pérez-Ferrer, Ph.D.</div><a class="mail" href="mailto:pperez4070@gmail.com">pperez4070@gmail.com</a></div>
+<ul><li><a href="https://github.com/Sepietta">GitHub</a></li><li><a href="https://scholar.google.com/citations?user=sy2dCVAAAAAJ">Google Scholar</a></li><li><a href="https://www.linkedin.com/in/pedroantonioperezferrer/">LinkedIn</a></li></ul>
+<p class="fine">© 2026 Pedro Antonio Pérez-Ferrer. Figures from published articles are credited in their captions.</p>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
