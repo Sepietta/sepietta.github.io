@@ -15,7 +15,7 @@ import os, struct
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://sepietta.github.io/"
-EMAIL = "pperez4070@gmail.com"
+EMAIL = "pperez7040@gmail.com"
 GITHUB = "https://github.com/Sepietta"
 LINKEDIN = "https://www.linkedin.com/in/pedroantonioperezferrer/"
 SCHOLAR = "https://scholar.google.com/citations?user=sy2dCVAAAAAJ"
