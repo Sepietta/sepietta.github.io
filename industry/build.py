@@ -11,7 +11,7 @@ next to each other and cannot drift apart.
 To add a publication, add an entry to PUBLICATIONS. To add a talk, add a
 line to TALKS. Then run the script and commit the result.
 """
-import os, struct
+import hashlib, os, struct
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 BASE = "https://sepietta.github.io/industry/"
@@ -38,6 +38,13 @@ def t(en, es):
 def up():
     """Prefix that leads from the current page back to the repository root."""
     return "" if L == "en" else "../"
+
+
+def asset_version(name):
+    """Short fingerprint of a file in assets/, added to its link so browsers
+    fetch the new file as soon as it changes instead of using a cached copy."""
+    with open(os.path.join(ROOT, "assets", name), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 
 def copy_mail(cls, label=None):
@@ -189,7 +196,7 @@ def shell(key, title, description, body):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up()}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{up()}assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{up()}assets/style.css">
+<link rel="stylesheet" href="{up()}assets/style.css?v={asset_version('style.css')}">
 </head>
 <body>
 <a class="skip" href="#main">{t('Skip to content', 'Saltar al contenido')}</a>
@@ -205,7 +212,7 @@ def shell(key, title, description, body):
 <ul><li><a href="{GITHUB}">GitHub</a></li><li><a href="{SCHOLAR}">Google Scholar</a></li><li><a href="{LINKEDIN}">LinkedIn</a></li></ul>
 <p class="fine">© 2026 {NAME}. {t('Figures from published articles are credited in their captions.', 'Las figuras de artículos publicados llevan su referencia en el pie.')}</p>
 </div></footer>
-<script src="{up()}assets/site.js" defer></script>
+<script src="{up()}assets/site.js?v={asset_version('site.js')}" defer></script>
 </body>
 </html>
 """
