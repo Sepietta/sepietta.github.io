@@ -143,6 +143,14 @@ figure.cv-photo{margin:0 0 1.75rem}
 .site-foot ul{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .site-foot .fine{grid-column:1/-1;font-size:.85rem;color:#9DB3BD;margin:0;max-width:none}
 
+/* copy-email controls */
+.linklike{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--ria);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer}
+.linklike:hover{color:var(--amber)}
+button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
+.mail-text{font-weight:500;user-select:all;-webkit-user-select:all}
+.site-foot .linklike{color:var(--amber-lit)}
+.site-foot .linklike:hover{color:#fff}
+
 /* ---------- narrow screens ---------- */
 @media (max-width:60rem){
   .band>.wrap{grid-template-columns:minmax(0,1fr)}
@@ -192,6 +200,6 @@ figure.cv-photo{margin:0 0 1.75rem}
   .page-head h1{display:none}
   .page-head .lead{font-family:var(--display);font-weight:800;font-size:19pt!important;line-height:1.1;margin-top:0!important;letter-spacing:-.01em}
   .refs>li{padding:.2rem 0;break-inside:avoid;border-top:0}
-  a{color:inherit;text-decoration:none}
+  a,.linklike{color:inherit;text-decoration:none}
   h1{font-size:20pt}h2{font-size:11pt}
 }

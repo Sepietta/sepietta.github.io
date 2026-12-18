@@ -155,6 +155,14 @@ figure.cv-photo{margin:0 0 1.75rem}
 .site-foot ul{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .site-foot .fine{grid-column:1/-1;font-size:.88rem;color:#98A2AC;margin:0;max-width:none}
 
+/* copy-email controls */
+.linklike{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;cursor:pointer}
+.linklike:hover{color:var(--ink)}
+button.btn{font:inherit;font-weight:600;border:0;cursor:pointer}
+.mail-text{font-weight:500;user-select:all;-webkit-user-select:all}
+.site-foot .linklike{color:var(--blue-lit)}
+.site-foot .linklike:hover{color:#fff}
+
 /* ---------- narrow screens ---------- */
 @media (max-width:60rem){
   .band>.wrap{grid-template-columns:minmax(0,1fr)}
@@ -203,5 +211,5 @@ figure.cv-photo{margin:0 0 1.75rem}
   .refs .yr{font-size:11pt;line-height:1.2}
   .refs .doi{font-size:inherit}
   h2,h3{break-after:avoid}
-  a{color:inherit;text-decoration:none}
+  a,.linklike{color:inherit;text-decoration:none}
 }

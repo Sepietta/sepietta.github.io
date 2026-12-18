@@ -40,6 +40,14 @@ def up():
     return "" if L == "en" else "../"
 
 
+def copy_mail(cls, label=None):
+    """A button that copies the address. It is not a mail link, so it never opens a mail program."""
+    done = t("Copied", "Copiado")
+    hint = t("Copy the email address", "Copiar la dirección de correo")
+    return (f'<button class="{cls} copy-mail" type="button" data-copy="{EMAIL}" data-done="{done}" '
+            f'title="{hint}">{label or EMAIL}</button>')
+
+
 def href(key, lang=None):
     lang = lang or L
     target = PAGES[key][0 if lang == "en" else 1]
@@ -193,7 +201,7 @@ def shell(key, title, description, body):
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
-<div><div class="who">{NAME}, Ph.D.</div><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></div>
+<div><div class="who">{NAME}, Ph.D.</div>{copy_mail('mail linklike')}</div>
 <ul><li><a href="{GITHUB}">GitHub</a></li><li><a href="{SCHOLAR}">Google Scholar</a></li><li><a href="{LINKEDIN}">LinkedIn</a></li></ul>
 <p class="fine">© 2026 {NAME}. {t('Figures from published articles are credited in their captions.', 'Las figuras de artículos publicados llevan su referencia en el pie.')}</p>
 </div></footer>
@@ -311,7 +319,7 @@ def home():
 <p class="lede">{t(
  'Microbiologist and bioinformatician. Ph.D. in Quantitative and Systems Biology from the University of California, Merced, defended on December 4, 2026. I am looking for a role in industry in the San Francisco Bay Area.',
  'Microbiólogo y bioinformático. Doctor en Quantitative and Systems Biology por la University of California, Merced, con la tesis defendida el 4 de diciembre de 2026. Busco un puesto en la industria en la Bahía de San Francisco.')}</p>
-<div class="actions"><a class="btn" href="mailto:{EMAIL}">{t('Email me', 'Escríbeme')}</a><a href="{href('cv')}">CV</a><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a></div>
+<div class="actions">{copy_mail('btn', t('Copy email', 'Copiar correo'))}<span class="mail-text">{EMAIL}</span><a href="{href('cv')}">CV</a><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a></div>
 </div>
 <figure>{img('portrait.jpg', t('Pedro Antonio Pérez-Ferrer in a laboratory, wearing a lab coat', 'Pedro Antonio Pérez-Ferrer en un laboratorio, con bata'), eager=True)}</figure>
 </div></section>
@@ -472,7 +480,7 @@ def cv():
     head = f"""<section class="page-head"><div class="wrap">
 <h1>Curriculum vitae</h1>
 <p class="lead">{NAME}, Ph.D.</p>
-<p class="contact">Merced, CA. <a href="mailto:{EMAIL}">{EMAIL}</a>. <a href="{GITHUB}">github.com/Sepietta</a></p>
+<p class="contact">Merced, CA. {copy_mail('linklike')}. <a href="{GITHUB}">github.com/Sepietta</a></p>
 <p class="cv-actions"><a class="btn" href="{pdf}">{t('Download PDF', 'Descargar PDF')}</a>
 <button class="print-btn" type="button" data-print>{t('Print', 'Imprimir')}</button></p>
 </div></section>
