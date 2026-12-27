@@ -462,8 +462,8 @@ def teaching():
 <div>
 <p>{t('From 2021 to 2025 I was a teaching assistant at UC Merced. For five semesters I taught BIO 120L, the upper-division General Microbiology laboratory, and ran it as a research group within the Small World Initiative. Each student isolated a bacterium from soil and identified it by sequencing its 16S rRNA gene.',
       'De 2021 a 2025 fui profesor ayudante (TA) en UC Merced. Durante cinco semestres impartí BIO 120L, el laboratorio de Microbiología General de nivel avanzado, y lo llevé como un grupo de investigación dentro del Small World Initiative. Cada estudiante aislaba su propia bacteria del suelo y la identificaba secuenciando su gen 16S rRNA.')}</p>
-<p>{t('As senior teaching assistant I trained the new teaching assistants every year. I also taught Introductory Biology, Introduction to Molecular Biology, and Contemporary Biology.',
-      'Como TA sénior formaba a los TA nuevos cada año. También impartí Introductory Biology, Introduction to Molecular Biology y Contemporary Biology.')}</p>
+<p>{t('As senior teaching assistant I trained the new teaching assistants every year. I also taught Introductory Biology, Introduction to Molecular Biology, and Contemporary Biology. In 2026 UC Merced recognized this work with its Outstanding Teaching Award.',
+      'Como TA sénior formaba a los TA nuevos cada año. También impartí Introductory Biology, Introduction to Molecular Biology y Contemporary Biology. En 2026 UC Merced reconoció este trabajo con su Outstanding Teaching Award.')}</p>
 </div>
 {figure('classroom.jpg',
         t('Pedro, wearing a mask, in an empty classroom with a laptop set up on the lectern', 'Pedro, con mascarilla, en un aula vacía con el portátil preparado en la mesa'),
@@ -674,6 +674,7 @@ def cv():
     ]))
 
     awards = band(t("Fellowships and awards", "Becas y premios"), bullets([
+        t('Outstanding Teaching Award, UC Merced (2026).', 'Outstanding Teaching Award, UC Merced (2026).'),
         t('Nominated for the Miller Research Fellowship, UC Berkeley (2027–2030 term).', 'Nominado a la Miller Research Fellowship, UC Berkeley (periodo 2027–2030).'),
         t('Graduate Dean&rsquo;s Dissertation Fellowship, UC Merced (fall 2026).', 'Graduate Dean&rsquo;s Dissertation Fellowship, UC Merced (otoño de 2026).'),
         'Dr. Earl H. Myers and Ethel M. Myers Oceanographic and Marine Biology Trust Fellowship.',

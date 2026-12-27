@@ -374,8 +374,8 @@ def home():
 <div>
 <p>{t('I coordinated collaborations with University College London on genomic analysis and with Sorbonne Université on small-molecule characterization.',
       'Coordiné colaboraciones con University College London en análisis genómico y con Sorbonne Université en caracterización de moléculas pequeñas.')}</p>
-<p>{t('As senior teaching assistant at UC Merced I trained the new teaching assistants every year for a laboratory course I taught for five semesters. In 2026 I directed five computational projects at the same time in the NIH U-RISE program, with students who started with no programming experience and finished with a conference presentation. I have supervised seven undergraduates in independent bench and bioinformatics projects.',
-      'Como ayudante sénior en UC Merced formé cada año a los ayudantes nuevos de un laboratorio que impartí durante cinco semestres. En 2026 dirigí cinco proyectos computacionales a la vez en el programa NIH U-RISE, con estudiantes que empezaron sin experiencia en programación y terminaron con una presentación en un congreso. He supervisado a siete estudiantes de grado en proyectos independientes de laboratorio y de bioinformática.')}</p>
+<p>{t('As senior teaching assistant at UC Merced I trained the new teaching assistants every year for a laboratory course I taught for five semesters. In 2026 I directed five computational projects at the same time in the NIH U-RISE program, with students who started with no programming experience and finished with a conference presentation. I have supervised seven undergraduates in independent bench and bioinformatics projects. In 2026 UC Merced gave me its Outstanding Teaching Award.',
+      'Como ayudante sénior en UC Merced formé cada año a los ayudantes nuevos de un laboratorio que impartí durante cinco semestres. En 2026 dirigí cinco proyectos computacionales a la vez en el programa NIH U-RISE, con estudiantes que empezaron sin experiencia en programación y terminaron con una presentación en un congreso. He supervisado a siete estudiantes de grado en proyectos independientes de laboratorio y de bioinformática. En 2026 UC Merced me concedió su Outstanding Teaching Award.')}</p>
 <p>{t('I work in English and Spanish. In 2024 I received the Best Communication Award at the Quantitative and Systems Biology Retreat of UC Merced.',
       'Trabajo en inglés y en español. En 2024 recibí el Best Communication Award en el Quantitative and Systems Biology Retreat de UC Merced.')}</p>
 </div>
@@ -638,6 +638,7 @@ def cv():
     ]))
 
     awards = band(t("Fellowships and awards", "Becas y premios"), bullets([
+        t('Outstanding Teaching Award, UC Merced (2026).', 'Outstanding Teaching Award, UC Merced (2026).'),
         t('Nominated for the Miller Research Fellowship, UC Berkeley (2027–2030 term).', 'Nominado a la Miller Research Fellowship, UC Berkeley (periodo 2027–2030).'),
         t('Graduate Dean&rsquo;s Dissertation Fellowship, UC Merced (fall 2026).', 'Graduate Dean&rsquo;s Dissertation Fellowship, UC Merced (otoño de 2026).'),
         'Dr. Earl H. Myers and Ethel M. Myers Oceanographic and Marine Biology Trust Fellowship.',
